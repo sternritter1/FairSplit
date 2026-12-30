@@ -1,6 +1,51 @@
-﻿ShowMenu();
+﻿const int MaxPeople = 10;
+string[] people = new string[MaxPeople];
+int peopleCount = 0;
 
-int choice = ReadInt("Your choice",0,7);
+
+while (true)
+{
+    ShowMenu();
+
+    int choice = ReadInt("Your choice",0,7);
+
+    if(choice == 0)
+    {
+        break;
+    }
+
+    Console.WriteLine();
+
+    switch (choice)
+    {
+        case 1:
+            AddPerson();
+            break;
+        case 2:
+            ShowPeople();
+            break;
+        // case 3:
+        //     AddExpense();
+        //     break;
+        // case 4:
+        //     ShowBalances();
+        //     break;
+        // case 5:
+        //     WhoPaysWhom();
+        //     break;
+        // case 6:
+        //     Statistics();
+        //     break;
+        // case 7:
+        //     DeleteLastExpense();
+        //     break;    
+    }
+
+    Console.WriteLine();
+
+  
+}
+Console.WriteLine("Good bye");
 
 
 void ShowMenu()
@@ -29,6 +74,40 @@ int ReadInt(string question, int min, int max)
 
         Console.WriteLine($"Enter a whole number from {min} to {max}.");
     }
+}
+
+string ReadText(string question)
+{
+    while (true)
+    {
+        Console.Write($"{question}: ");
+        string text = (Console.ReadLine() ?? "").Trim();
+
+        if(text != "")
+        {
+            return text;
+        }
+
+        Console.WriteLine("Please type at least one character.");
+    }
+}
+
+
+void AddPerson()
+{
+    Console.WriteLine("---Add Person---");
+
+    string name = ReadText("Name");
+
+    people[peopleCount] = name;
+    peopleCount++;
+
+    Console.WriteLine($"{name} added. People in the group: {peopleCount}");
+}
+
+void ShowPeople()
+{
+    Console.WriteLine("---Show people---");
 }
 
 
