@@ -2,6 +2,12 @@
 string[] people = new string[MaxPeople];
 int peopleCount = 0;
 
+const int MaxExpenses = 50;
+string[] expenseNames = new string[MaxExpenses];
+int[] expenseAmouts = new int[MaxExpenses];
+int[] expensePayers = new int[MaxExpenses];
+int expenseCount = 0;
+
 
 while (true)
 {
@@ -24,9 +30,9 @@ while (true)
         case 2:
             ShowPeople();
             break;
-        // case 3:
-        //     AddExpense();
-        //     break;
+        case 3:
+            AddExpense();
+            break;
         // case 4:
         //     ShowBalances();
         //     break;
@@ -130,6 +136,38 @@ void ShowPeople()
         return;
     }
 
+   PringPeople();
+}
+
+void AddExpense()
+{
+     Console.WriteLine("---Add Expense---");
+
+     if(peopleCount < 2)
+    {
+        Console.WriteLine("There must be minimum 2 people.");
+        return;
+    } else if (expenseCount == MaxExpenses)
+    {
+        Console.WriteLine($"Maximum expenses are {MaxExpenses}.");
+        return;
+    }
+
+    string expenseName = ReadText("What for");
+    expenseNames[expenseCount] = expenseName;
+    int expenseAmount = ReadInt("How much(CZK)",1,10000000);
+    expenseAmouts[expenseCount] = expenseAmount;
+    
+    PringPeople();
+
+    int expensePayer = ReadInt("Who paid",1,peopleCount) - 1;
+    expensePayers[expenseCount] = expensePayer;
+    Console.WriteLine($"{expenseName},{expenseAmount} paid by {people[expensePayer]}");
+    expenseCount++;
+}
+
+void PringPeople()
+{
     for(int i = 0;i < peopleCount; i++)
     {
         Console.WriteLine($"{i + 1}. {people[i]}");
