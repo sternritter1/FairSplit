@@ -97,7 +97,22 @@ void AddPerson()
 {
     Console.WriteLine("---Add Person---");
 
+    if(peopleCount == MaxPeople)
+    {
+        Console.WriteLine($"List of people is full.Maximum is {MaxPeople}.");
+        return;
+    }
+
     string name = ReadText("Name");
+
+    for(int i = 0;i < peopleCount; i++)
+    {
+        if(string.Equals(name, people[i], StringComparison.OrdinalIgnoreCase))
+        {
+            Console.WriteLine($"{name} is already in the group.");
+            return;
+        }
+    }
 
     people[peopleCount] = name;
     peopleCount++;
@@ -108,6 +123,15 @@ void AddPerson()
 void ShowPeople()
 {
     Console.WriteLine("---Show people---");
+
+    if(peopleCount == 0)
+    {
+        Console.WriteLine("Nobody is in the group.");
+        return;
+    }
+
+    for(int i = 0;i < peopleCount; i++)
+    {
+        Console.WriteLine($"{i + 1}. {people[i]}");
+    }
 }
-
-
